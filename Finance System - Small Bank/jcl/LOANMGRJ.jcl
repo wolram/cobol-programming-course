@@ -1,0 +1,18 @@
+//LOANMGRJ JOB 1,NOTIFY=&SYSUID
+//***************************************************/
+//* LOANMGR - Loan Amortization Schedule
+//* Small Bank Finance System
+//***************************************************/
+//COBRUN  EXEC IGYWCLG
+//COBOL.SYSIN  DD DSN=&SYSUID..CBL(LOANMGR),DISP=SHR
+//LKED.SYSLMOD DD DSN=&SYSUID..LOAD(LOANMGR),DISP=SHR
+//*
+// IF RC = 0 THEN
+//RUN     EXEC PGM=LOANMGR
+//STEPLIB   DD DSN=&SYSUID..LOAD,DISP=SHR
+//LOANFILE  DD DSN=&SYSUID..FINANCE.LOANS,DISP=SHR
+//RPTFILE   DD SYSOUT=*,OUTLIM=15000
+//SYSOUT    DD SYSOUT=*,OUTLIM=15000
+// ELSE
+//COBRONE  EXEC PGM=IEFBR14
+// ENDIF

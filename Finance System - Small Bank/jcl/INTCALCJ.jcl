@@ -1,0 +1,18 @@
+//INTCALCJ JOB 1,NOTIFY=&SYSUID
+//***************************************************/
+//* INTCALC - Interest Calculator
+//* Small Bank Finance System
+//***************************************************/
+//COBRUN  EXEC IGYWCLG
+//COBOL.SYSIN  DD DSN=&SYSUID..CBL(INTCALC),DISP=SHR
+//LKED.SYSLMOD DD DSN=&SYSUID..LOAD(INTCALC),DISP=SHR
+//*
+// IF RC = 0 THEN
+//RUN     EXEC PGM=INTCALC
+//STEPLIB   DD DSN=&SYSUID..LOAD,DISP=SHR
+//ACCTFILE  DD DSN=&SYSUID..FINANCE.ACCOUNTS,DISP=SHR
+//RPTFILE   DD SYSOUT=*,OUTLIM=15000
+//SYSOUT    DD SYSOUT=*,OUTLIM=15000
+// ELSE
+//COBRONE  EXEC PGM=IEFBR14
+// ENDIF
